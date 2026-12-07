@@ -1,4 +1,4 @@
-# backstage-plugin-communications
+# carmen-backstage-plugin-communications
 
 Communications plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-communications.git src/plugins/communications
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-communications.git src/plugins/communications
 ```
 
 The mount path must be exactly `src/plugins/communications`: the plugin imports core
