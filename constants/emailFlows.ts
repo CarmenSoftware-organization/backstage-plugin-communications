@@ -1,5 +1,5 @@
-import type { EmailFlow } from '../types';
-import type { TKey } from '../i18n/types';
+import type { EmailFlow } from '../../../types';
+import type { TKey } from '../../../i18n/types';
 
 /**
  * เส้นทางอีเมลทั้งหมดที่เลือกโปรไฟล์ผู้ส่งแยกกันได้

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import emailSettingService from './emailSettingService';
-import api from './api';
+import api from '../../../services/api';
 
-vi.mock('./api', () => ({
+vi.mock('../../../services/api', () => ({
   default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }));
 

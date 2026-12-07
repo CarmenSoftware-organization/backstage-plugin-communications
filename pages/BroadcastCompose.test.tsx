@@ -4,7 +4,7 @@ import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -15,17 +15,17 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 
 vi.mock('../services/broadcastService', () => ({
   default: { sendBu: vi.fn(), sendSystem: vi.fn() },
 }));
-vi.mock('../services/businessUnitService', () => ({
+vi.mock('../../../services/businessUnitService', () => ({
   default: { getAll: vi.fn() },
 }));
-vi.mock('../services/userService', () => ({
+vi.mock('../../../services/userService', () => ({
   default: { getAll: vi.fn() },
 }));
 
@@ -36,7 +36,7 @@ vi.mock('sonner', () => ({ toast }));
 
 import BroadcastCompose from './BroadcastCompose';
 import broadcastService from '../services/broadcastService';
-import businessUnitService from '../services/businessUnitService';
+import businessUnitService from '../../../services/businessUnitService';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

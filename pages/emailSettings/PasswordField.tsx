@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
-import { Label } from '../../components/ui/label';
-import { useI18n } from '../../hooks/useI18n';
+import { Button } from '../../../../components/ui/button';
+import { Input } from '../../../../components/ui/input';
+import { Label } from '../../../../components/ui/label';
+import { useI18n } from '../../../../hooks/useI18n';
 
 interface PasswordFieldProps {
   /** true เมื่อโปรไฟล์ที่บันทึกไว้มีรหัสผ่านอยู่ */

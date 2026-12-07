@@ -1,11 +1,11 @@
 import { Globe, Users, Building2, Send, Calendar, AlertTriangle } from 'lucide-react';
-import { Card } from './ui/card';
-import { Badge, type BadgeProps } from './ui/badge';
-import { cn } from '../lib/utils';
-import type { BroadcastTargetMode, BroadcastTypePreset } from '../types';
-import { useI18n } from '../hooks/useI18n';
-import { translate } from '../i18n/translate';
-import type { TFunction } from '../i18n/types';
+import { Card } from '../../../components/ui/card';
+import { Badge, type BadgeProps } from '../../../components/ui/badge';
+import { cn } from '../../../lib/utils';
+import type { BroadcastTargetMode, BroadcastTypePreset } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
+import { translate } from '../../../i18n/translate';
+import type { TFunction } from '../../../i18n/types';
 
 export interface SeverityStyle {
   label: string;

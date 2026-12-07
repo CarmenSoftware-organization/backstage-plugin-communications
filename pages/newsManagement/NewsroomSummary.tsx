@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Newspaper, Globe, Building2, ChevronRight } from 'lucide-react';
-import { Card } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
-import { translate } from '../../i18n/translate';
-import type { TFunction } from '../../i18n/types';
-import type { NewsSummaryData } from '../../types';
+import { Card } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
+import { translate } from '../../../../i18n/translate';
+import type { TFunction } from '../../../../i18n/types';
+import type { NewsSummaryData } from '../../../../types';
 
 /**
  * Relative "time since" for the lead story's publish date. `now` is injectable for tests.

@@ -1,10 +1,10 @@
 import { Newspaper, Globe, Building2 } from 'lucide-react';
-import { Card } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
-import { useI18n } from '../../hooks/useI18n';
-import { translate } from '../../i18n/translate';
-import type { TFunction, TKey } from '../../i18n/types';
-import type { NewsStatus } from '../../types';
+import { Card } from '../../../../components/ui/card';
+import { Badge } from '../../../../components/ui/badge';
+import { useI18n } from '../../../../hooks/useI18n';
+import { translate } from '../../../../i18n/translate';
+import type { TFunction, TKey } from '../../../../i18n/types';
+import type { NewsStatus } from '../../../../types';
 
 /**
  * Human-readable audience for the masthead eyebrow.

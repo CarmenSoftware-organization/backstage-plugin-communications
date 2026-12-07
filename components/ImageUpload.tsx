@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Upload, X, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { cn } from '../lib/utils';
-import { Button } from './ui/button';
-import { useI18n } from '../hooks/useI18n';
+import { cn } from '../../../lib/utils';
+import { Button } from '../../../components/ui/button';
+import { useI18n } from '../../../hooks/useI18n';
 
 const DEFAULT_ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 

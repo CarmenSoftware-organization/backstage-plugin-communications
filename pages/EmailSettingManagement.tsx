@@ -1,23 +1,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pencil, Plus } from 'lucide-react';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
-import { Button } from '../components/ui/button';
-import { Card, CardContent } from '../components/ui/card';
-import { Skeleton } from '../components/ui/skeleton';
-import { FetchErrorState } from '../components/FetchErrorState';
-import { ConfirmDialog } from '../components/ui/confirm-dialog';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
+import { Button } from '../../../components/ui/button';
+import { Card, CardContent } from '../../../components/ui/card';
+import { Skeleton } from '../../../components/ui/skeleton';
+import { FetchErrorState } from '../../../components/FetchErrorState';
+import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
 import { EmailSettingCard } from './emailSettings/EmailSettingCard';
 import { EmailRoutingCard } from './emailSettings/EmailRoutingCard';
 import emailSettingService from '../services/emailSettingService';
 import { buildRoutingMap, laneOf } from './emailSettings/routingLanes';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../../context/AuthContext';
 import { useEmailRouting } from '../hooks/useEmailRouting';
-import { useUnsavedChanges } from '../hooks/useUnsavedChanges';
-import { getErrorDetail } from '../utils/errorParser';
-import type { EmailSetting } from '../types';
-import { useI18n } from '../hooks/useI18n';
+import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
+import { getErrorDetail } from '../../../utils/errorParser';
+import type { EmailSetting } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
 
 /**
  * หัวข้อของ section หนึ่งบล็อก — หน้านี้มีสอง section ที่เป็น peer กัน (สายอีเมล กับโปรไฟล์

@@ -3,9 +3,9 @@ import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import NewsEdit from './NewsEdit';
-import newsService from '../services/newsService';
+import newsService from '../../../services/newsService';
 
-vi.mock('../components/Layout', () => ({ default: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
+vi.mock('../../../components/Layout', () => ({ default: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
 
 // Mutable auth so a test can revoke news.update. `Can` (the REAL component, not mocked
 // here) reads this via useAuth() — mocking `Can` itself to always render its children
@@ -14,7 +14,7 @@ const auth = vi.hoisted(() => ({
   isSuperAdmin: false,
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
 // Mock heavy children that don't render cleanly in jsdom (CodeMirror / file input).
@@ -30,8 +30,8 @@ vi.mock('../components/ImageUpload', () => ({
     return <div data-testid="img" />;
   },
 }));
-vi.mock('../components/BusinessUnitMultiSelect', () => ({ BusinessUnitMultiSelect: () => <div data-testid="bu" /> }));
-vi.mock('../services/newsService', () => ({
+vi.mock('../../../components/BusinessUnitMultiSelect', () => ({ BusinessUnitMultiSelect: () => <div data-testid="bu" /> }));
+vi.mock('../../../services/newsService', () => ({
   default: { getById: vi.fn(), getTags: vi.fn(), create: vi.fn(), update: vi.fn() },
 }));
 

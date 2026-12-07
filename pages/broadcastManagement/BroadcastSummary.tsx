@@ -1,10 +1,10 @@
 import React from 'react';
-import { Card, CardContent } from '../../components/ui/card';
-import { Skeleton } from '../../components/ui/skeleton';
-import { cn } from '../../lib/utils';
-import { FetchErrorState } from '../../components/FetchErrorState';
-import { useI18n } from '../../hooks/useI18n';
-import type { BroadcastSummary as SummaryType } from '../../types';
+import { Card, CardContent } from '../../../../components/ui/card';
+import { Skeleton } from '../../../../components/ui/skeleton';
+import { cn } from '../../../../lib/utils';
+import { FetchErrorState } from '../../../../components/FetchErrorState';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { BroadcastSummary as SummaryType } from '../../../../types';
 
 interface BroadcastSummaryProps {
   summary: SummaryType | null;

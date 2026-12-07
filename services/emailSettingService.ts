@@ -1,5 +1,5 @@
-import api from './api';
-import type { ApiListResponse, EmailSetting, EmailSettingTestResult } from '../types';
+import api from '../../../services/api';
+import type { ApiListResponse, EmailSetting, EmailSettingTestResult } from '../../../types';
 
 const BASE = '/api-system/backstage/email-settings';
 

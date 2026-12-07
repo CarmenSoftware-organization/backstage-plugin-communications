@@ -1,4 +1,4 @@
-import api from './api';
+import api from '../../../services/api';
 import type {
   BroadcastSystemPayload,
   BroadcastBuPayload,
@@ -6,7 +6,7 @@ import type {
   BroadcastsResponse,
   BroadcastListItem,
   BroadcastUpdatePayload,
-} from '../types';
+} from '../../../types';
 
 const broadcastService = {
   sendSystem: async (payload: BroadcastSystemPayload) => {

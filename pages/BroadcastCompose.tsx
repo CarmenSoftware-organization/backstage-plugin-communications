@@ -1,28 +1,28 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
-import { Card, CardContent } from '../components/ui/card';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
+import { Card, CardContent } from '../../../components/ui/card';
 import { BroadcastPreview } from '../components/BroadcastPreview';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Textarea } from '../components/ui/textarea';
-import { Label } from '../components/ui/label';
-import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { ConfirmDialog } from '../components/ui/confirm-dialog';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
-import { UserMultiSelect } from '../components/UserMultiSelect';
+import { Button } from '../../../components/ui/button';
+import { Input } from '../../../components/ui/input';
+import { Textarea } from '../../../components/ui/textarea';
+import { Label } from '../../../components/ui/label';
+import { Tabs, TabsList, TabsTrigger } from '../../../components/ui/tabs';
+import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
+import { UserMultiSelect } from '../../../components/UserMultiSelect';
 import { Megaphone, Send, Loader2, Calendar, Globe, Users, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { useAuth } from '../context/AuthContext';
-import Can from '../components/Can';
-import { useGlobalShortcuts } from '../components/KeyboardShortcuts';
-import { useUnsavedChanges } from '../hooks/useUnsavedChanges';
-import { useI18n } from '../hooks/useI18n';
-import type { Lang } from '../i18n/types';
+import { useAuth } from '../../../context/AuthContext';
+import Can from '../../../components/Can';
+import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
+import { useI18n } from '../../../hooks/useI18n';
+import type { Lang } from '../../../i18n/types';
 import broadcastService from '../services/broadcastService';
-import businessUnitService from '../services/businessUnitService';
-import { parseApiError } from '../utils/errorParser';
-import { PERMISSIONS } from '../utils/permissions';
+import businessUnitService from '../../../services/businessUnitService';
+import { parseApiError } from '../../../utils/errorParser';
+import { PERMISSIONS } from '../../../utils/permissions';
 import { resolveExpiryIso, type ExpiryPreset } from '../utils/broadcastExpiry';
 import type {
   BroadcastTargetMode,
@@ -31,7 +31,7 @@ import type {
   BroadcastBuPayload,
   BusinessUnit,
   UserOption,
-} from '../types';
+} from '../../../types';
 
 const SELECT_CLASS =
   'h-9 w-full rounded-md border border-input bg-transparent pl-3 pr-10 py-1 text-sm shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring truncate';

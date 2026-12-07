@@ -3,14 +3,14 @@ import { toast } from 'sonner';
 import { Loader2, Send } from 'lucide-react';
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-} from '../../components/ui/dialog';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
-import { Label } from '../../components/ui/label';
+} from '../../../../components/ui/dialog';
+import { Button } from '../../../../components/ui/button';
+import { Input } from '../../../../components/ui/input';
+import { Label } from '../../../../components/ui/label';
 import emailSettingService from '../../services/emailSettingService';
-import { parseApiError } from '../../utils/errorParser';
-import { useI18n } from '../../hooks/useI18n';
-import type { TKey } from '../../i18n/types';
+import { parseApiError } from '../../../../utils/errorParser';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TKey } from '../../../../i18n/types';
 
 interface TestEmailDialogProps {
   open: boolean;

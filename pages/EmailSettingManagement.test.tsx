@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import EmailSettingManagement from './EmailSettingManagement';
 import emailSettingService from '../services/emailSettingService';
-import type { EmailSetting } from '../types';
+import type { EmailSetting } from '../../../types';
 
 // vi.hoisted is REQUIRED: vi.mock is hoisted above const declarations, so a plain
 // `const toast = {...}` throws "Cannot access 'toast' before initialization".
@@ -12,7 +12,7 @@ import type { EmailSetting } from '../types';
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
@@ -21,7 +21,7 @@ const auth = vi.hoisted(() => ({
   hasPermission: (() => true) as (perm: string) => boolean,
   user: { email: 'admin@carmen.io' } as { email?: string } | null,
 }));
-vi.mock('../context/AuthContext', () => ({ useAuth: () => auth }));
+vi.mock('../../../context/AuthContext', () => ({ useAuth: () => auth }));
 
 vi.mock('../services/emailSettingService', () => ({
   default: { getAll: vi.fn(), create: vi.fn(), update: vi.fn(), remove: vi.fn(), sendTest: vi.fn() },
@@ -29,7 +29,7 @@ vi.mock('../services/emailSettingService', () => ({
 
 // การ์ด mapping อ่าน platform config ตอน mount — mock ไว้ให้คืน routing ที่ชี้โปรไฟล์แรก
 // The routing card reads platform config on mount.
-vi.mock('../services/backstageConfigService', () => ({
+vi.mock('../../../services/backstageConfigService', () => ({
   default: {
     getByKey: vi.fn().mockResolvedValue({ key: 'email_routing', value: { default: 's1' } }),
     update: vi.fn().mockResolvedValue({}),

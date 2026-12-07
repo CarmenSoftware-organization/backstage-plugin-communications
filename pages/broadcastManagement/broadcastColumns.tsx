@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
-import type { BroadcastListItem, BroadcastStatus } from '../../types';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu';
+import type { BroadcastListItem, BroadcastStatus } from '../../../../types';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../../components/ui/dropdown-menu';
 import { MoreHorizontal, Pencil, Trash2, Clock } from 'lucide-react';
-import Can from '../../components/Can';
-import { auditColumns } from '../../components/auditColumns';
-import type { TFunction, TKey } from '../../i18n/types';
+import Can from '../../../../components/Can';
+import { auditColumns } from '../../../../components/auditColumns';
+import type { TFunction, TKey } from '../../../../i18n/types';
 
 interface BroadcastColumnsProps {
   showDeleted: boolean;

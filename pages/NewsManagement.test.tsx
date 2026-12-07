@@ -12,7 +12,7 @@ beforeAll(() => {
   if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 });
 
-vi.mock('../components/Layout', () => ({
+vi.mock('../../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 // Mutable auth so a test can revoke individual news.* permissions. `Can` (the REAL
@@ -22,10 +22,10 @@ vi.mock('../components/Layout', () => ({
 const auth = vi.hoisted(() => ({
   hasPermission: (() => true) as (perm: string, ctx?: { clusterId?: string }) => boolean,
 }));
-vi.mock('../context/AuthContext', () => ({
+vi.mock('../../../context/AuthContext', () => ({
   useAuth: () => auth,
 }));
-vi.mock('../services/newsService', () => ({
+vi.mock('../../../services/newsService', () => ({
   default: { getAll: vi.fn(), getTags: vi.fn(), delete: vi.fn(), update: vi.fn(), getNewsroomSummary: vi.fn() },
 }));
 vi.mock('sonner', () => ({
@@ -33,7 +33,7 @@ vi.mock('sonner', () => ({
 }));
 
 import NewsManagement from './NewsManagement';
-import newsService from '../services/newsService';
+import newsService from '../../../services/newsService';
 import { toast } from 'sonner';
 
 const NEWS = [

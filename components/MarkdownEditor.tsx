@@ -1,9 +1,9 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from './ui/tabs';
-import { Textarea } from './ui/textarea';
-import { useI18n } from '../hooks/useI18n';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../../../components/ui/tabs';
+import { Textarea } from '../../../components/ui/textarea';
+import { useI18n } from '../../../hooks/useI18n';
 
 interface MarkdownEditorProps {
   value: string;

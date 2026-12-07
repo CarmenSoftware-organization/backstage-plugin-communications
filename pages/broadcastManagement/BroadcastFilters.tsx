@@ -1,9 +1,9 @@
 import React from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../../components/ui/sheet';
-import { Button } from '../../components/ui/button';
-import { Label } from '../../components/ui/label';
-import { useI18n } from '../../hooks/useI18n';
-import type { TKey } from '../../i18n/types';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../../../../components/ui/sheet';
+import { Button } from '../../../../components/ui/button';
+import { Label } from '../../../../components/ui/label';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TKey } from '../../../../i18n/types';
 
 interface BroadcastFiltersProps {
   open: boolean;
