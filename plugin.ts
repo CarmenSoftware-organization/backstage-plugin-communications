@@ -57,12 +57,12 @@ const plugin: BackstagePlugin = {
   nav: [
     { path: '/news', labelKey: 'nav.news', icon: Newspaper, permission: 'news.read', groupKey: 'navGroup.content', feature: 'news', dividerBefore: true },
     { path: '/broadcasts', labelKey: 'nav.broadcasts', icon: Megaphone, permission: 'broadcast.read', groupKey: 'navGroup.content', feature: 'broadcasts' },
-    { path: '/backstage/email-settings', labelKey: 'nav.emailSettings', icon: Mail, permission: 'email_setting.read', groupKey: 'navGroup.backstage', feature: 'email_settings', after: '/backstage/configs' },
+    { path: '/backstage/email-settings', labelKey: 'nav.emailSettings', icon: Mail, permission: 'email_setting.read', groupKey: 'navGroup.backstage', feature: 'email_settings', before: '/backstage/roles' },
   ],
   features: [
     { key: 'news', labelKey: 'nav.news', groupKey: 'navGroup.content', defaultState: 'active' },
     { key: 'broadcasts', labelKey: 'nav.broadcasts', groupKey: 'navGroup.content', defaultState: 'active' },
-    { key: 'email_settings', labelKey: 'nav.emailSettings', groupKey: 'navGroup.backstage', defaultState: 'active', before: 'backstage_config' },
+    { key: 'email_settings', labelKey: 'nav.emailSettings', groupKey: 'navGroup.backstage', defaultState: 'active', before: 'backstage_roles' },
   ],
 };
 
