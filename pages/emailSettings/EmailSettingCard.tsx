@@ -1,25 +1,34 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { AlertTriangle, Loader2, Save, Send, Trash2 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../../components/ui/card';
-import { Button } from '../../../../components/ui/button';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
-import { Badge } from '../../../../components/ui/badge';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { AuditMeta } from '../../../../components/AuditMeta';
-import { normalizeAudit } from '../../../../utils/audit';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Button,
+  Input,
+  Label,
+  Badge,
+  ConfirmDialog,
+  AuditMeta,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  normalizeAudit,
+  parseApiError,
+  validateField,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { EmailSetting } from '@carmen/backstage-plugin-sdk/types';
 import { PasswordField } from './PasswordField';
 import { TestEmailDialog } from './TestEmailDialog';
 import { FlowChip } from './RoutingPanel';
 import type { RoutingLane } from './routingLanes';
 import emailSettingService from '../../services/emailSettingService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { validateField } from '../../../../utils/validation';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import type { EmailSetting } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 interface EmailSettingCardProps {
   /** id ของโปรไฟล์ หรือ 'new' เมื่อยังไม่ได้บันทึก — ใช้ตั้ง id ของ input ให้ไม่ชนกันข้ามการ์ด */

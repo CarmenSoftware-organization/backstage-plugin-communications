@@ -2,15 +2,20 @@ import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Send } from 'lucide-react';
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
-} from '../../../../components/ui/dialog';
-import { Button } from '../../../../components/ui/button';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Button,
+  Input,
+  Label,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 import emailSettingService from '../../services/emailSettingService';
-import { parseApiError } from '../../../../utils/errorParser';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { TKey } from '../../../../i18n/types';
 
 interface TestEmailDialogProps {
   open: boolean;

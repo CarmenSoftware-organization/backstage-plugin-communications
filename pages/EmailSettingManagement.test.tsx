@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import EmailSettingManagement from './EmailSettingManagement';
 import emailSettingService from '../services/emailSettingService';
-import type { EmailSetting } from '../../../types';
+import type { EmailSetting } from '@carmen/backstage-plugin-sdk/types';
 
 // vi.hoisted is REQUIRED: vi.mock is hoisted above const declarations, so a plain
 // `const toast = {...}` throws "Cannot access 'toast' before initialization".

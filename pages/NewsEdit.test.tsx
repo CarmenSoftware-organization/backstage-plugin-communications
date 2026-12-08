@@ -3,7 +3,7 @@ import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import NewsEdit from './NewsEdit';
-import newsService from '../../../services/newsService';
+import { newsService } from '@carmen/backstage-plugin-sdk/api';
 
 vi.mock('../../../components/Layout', () => ({ default: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
 

@@ -1,4 +1,4 @@
-import api from '../../../services/api';
+import { api } from '@carmen/backstage-plugin-sdk/api';
 import type {
   BroadcastSystemPayload,
   BroadcastBuPayload,
@@ -6,7 +6,7 @@ import type {
   BroadcastsResponse,
   BroadcastListItem,
   BroadcastUpdatePayload,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 const broadcastService = {
   sendSystem: async (payload: BroadcastSystemPayload) => {

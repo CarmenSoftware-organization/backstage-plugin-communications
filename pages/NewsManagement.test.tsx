@@ -33,7 +33,7 @@ vi.mock('sonner', () => ({
 }));
 
 import NewsManagement from './NewsManagement';
-import newsService from '../../../services/newsService';
+import { newsService } from '@carmen/backstage-plugin-sdk/api';
 import { toast } from 'sonner';
 
 const NEWS = [

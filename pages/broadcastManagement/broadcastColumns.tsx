@@ -1,14 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { ColumnDef } from '@tanstack/react-table';
-import type { BroadcastListItem, BroadcastStatus } from '../../../../types';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../../../components/ui/dropdown-menu';
+import {
+  Badge,
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  Can,
+  auditColumns,
+} from '@carmen/backstage-plugin-sdk/ui';
+import type { TFunction, TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { BroadcastListItem, BroadcastStatus } from '@carmen/backstage-plugin-sdk/types';
 import { MoreHorizontal, Pencil, Trash2, Clock } from 'lucide-react';
-import Can from '../../../../components/Can';
-import { auditColumns } from '../../../../components/auditColumns';
-import type { TFunction, TKey } from '../../../../i18n/types';
 
 interface BroadcastColumnsProps {
   showDeleted: boolean;

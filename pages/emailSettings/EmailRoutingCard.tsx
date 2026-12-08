@@ -1,19 +1,26 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, Save, X } from 'lucide-react';
-import { Card, CardContent } from '../../../../components/ui/card';
-import { Button } from '../../../../components/ui/button';
-import { ConfirmDialog } from '../../../../components/ui/confirm-dialog';
-import { useGlobalShortcuts } from '../../../../components/KeyboardShortcuts';
-import backstageConfigService from '../../../../services/backstageConfigService';
+import {
+  Card,
+  CardContent,
+  Button,
+  ConfirmDialog,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  EmailFlow,
+  EmailRoutingConfig,
+  EmailSetting,
+} from '@carmen/backstage-plugin-sdk/types';
 import { EMAIL_FLOWS } from '../../constants/emailFlows';
-import { parseApiError } from '../../../../utils/errorParser';
 import { RoutingPanel } from './RoutingPanel';
 import type { RoutingEditContext } from './RoutingPanel';
 import { buildRoutingMap } from './routingLanes';
 import type { RoutingMap } from './routingLanes';
-import type { EmailFlow, EmailRoutingConfig, EmailSetting } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 interface EmailRoutingCardProps {
   profiles: EmailSetting[];

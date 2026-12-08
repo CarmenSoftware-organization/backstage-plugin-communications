@@ -1,11 +1,9 @@
 import { Globe, Users, Building2, Send, Calendar, AlertTriangle } from 'lucide-react';
-import { Card } from '../../../components/ui/card';
-import { Badge, type BadgeProps } from '../../../components/ui/badge';
-import { cn } from '../../../lib/utils';
-import type { BroadcastTargetMode, BroadcastTypePreset } from '../../../types';
-import { useI18n } from '../../../hooks/useI18n';
-import { translate } from '../../../i18n/translate';
-import type { TFunction } from '../../../i18n/types';
+import { Card, Badge, type BadgeProps } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import { translate, type TFunction } from '@carmen/backstage-plugin-sdk/i18n';
+import type { BroadcastTargetMode, BroadcastTypePreset } from '@carmen/backstage-plugin-sdk/types';
 
 export interface SeverityStyle {
   label: string;

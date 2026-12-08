@@ -1,5 +1,5 @@
-import type { EmailFlow } from '../../../types';
-import type { TKey } from '../../../i18n/types';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { EmailFlow } from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * เส้นทางอีเมลทั้งหมดที่เลือกโปรไฟล์ผู้ส่งแยกกันได้
