@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Newspaper, Globe, Building2, ChevronRight } from 'lucide-react';
-import { Card } from '../../../../components/ui/card';
-import { Skeleton } from '../../../../components/ui/skeleton';
-import { FetchErrorState } from '../../../../components/FetchErrorState';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
-import { translate } from '../../../../i18n/translate';
-import type { TFunction } from '../../../../i18n/types';
-import type { NewsSummaryData } from '../../../../types';
+import { Card, Skeleton, FetchErrorState } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import { translate, type TFunction } from '@carmen/backstage-plugin-sdk/i18n';
+import type { NewsSummaryData } from '@carmen/backstage-plugin-sdk/types';
 
 /**
  * Relative "time since" for the lead story's publish date. `now` is injectable for tests.

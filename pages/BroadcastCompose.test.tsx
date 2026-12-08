@@ -36,7 +36,7 @@ vi.mock('sonner', () => ({ toast }));
 
 import BroadcastCompose from './BroadcastCompose';
 import broadcastService from '../services/broadcastService';
-import businessUnitService from '../../../services/businessUnitService';
+import { businessUnitService } from '@carmen/backstage-plugin-sdk/api';
 
 const asMock = (fn: unknown) => fn as ReturnType<typeof vi.fn>;
 

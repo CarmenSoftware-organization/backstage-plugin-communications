@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Label } from '../../../components/ui/label';
+import { Label } from '@carmen/backstage-plugin-sdk/ui';
 import { ImageUpload } from './ImageUpload';
 
 const setup = (props: Partial<React.ComponentProps<typeof ImageUpload>> = {}) => {

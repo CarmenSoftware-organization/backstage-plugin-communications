@@ -1,6 +1,6 @@
 import { EMAIL_FLOWS } from '../../constants/emailFlows';
 import type { EmailFlowMeta } from '../../constants/emailFlows';
-import type { EmailRoutingConfig, EmailSetting } from '../../../../types';
+import type { EmailRoutingConfig, EmailSetting } from '@carmen/backstage-plugin-sdk/types';
 
 /** เลนหนึ่งเส้นของแผงสาย = โปรไฟล์ปลายทางหนึ่งตัว กับเส้นทางทั้งหมดที่วิ่งเข้ามาหามัน */
 export interface RoutingLane {

@@ -1,29 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import { Card, CardContent } from '../../../components/ui/card';
-import { BroadcastPreview } from '../components/BroadcastPreview';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Textarea } from '../../../components/ui/textarea';
-import { Label } from '../../../components/ui/label';
-import { Tabs, TabsList, TabsTrigger } from '../../../components/ui/tabs';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { UserMultiSelect } from '../../../components/UserMultiSelect';
-import { Megaphone, Send, Loader2, Calendar, Globe, Users, Building2 } from 'lucide-react';
-import { toast } from 'sonner';
-import { useAuth } from '../../../context/AuthContext';
-import Can from '../../../components/Can';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { useI18n } from '../../../hooks/useI18n';
-import type { Lang } from '../../../i18n/types';
-import broadcastService from '../services/broadcastService';
-import businessUnitService from '../../../services/businessUnitService';
-import { parseApiError } from '../../../utils/errorParser';
-import { PERMISSIONS } from '../../../utils/permissions';
-import { resolveExpiryIso, type ExpiryPreset } from '../utils/broadcastExpiry';
+import {
+  Layout,
+  PageHeader,
+  Card,
+  CardContent,
+  Button,
+  Input,
+  Textarea,
+  Label,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  ConfirmDialog,
+  DevDebugSheet,
+  UserMultiSelect,
+  Can,
+  useGlobalShortcuts,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError, PERMISSIONS } from '@carmen/backstage-plugin-sdk/utils';
+import type { Lang } from '@carmen/backstage-plugin-sdk/i18n';
 import type {
   BroadcastTargetMode,
   BroadcastTypePreset,
@@ -31,7 +28,12 @@ import type {
   BroadcastBuPayload,
   BusinessUnit,
   UserOption,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
+import { BroadcastPreview } from '../components/BroadcastPreview';
+import { Megaphone, Send, Loader2, Calendar, Globe, Users, Building2 } from 'lucide-react';
+import { toast } from 'sonner';
+import broadcastService from '../services/broadcastService';
+import { resolveExpiryIso, type ExpiryPreset } from '../utils/broadcastExpiry';
 
 const SELECT_CLASS =
   'h-9 w-full rounded-md border border-input bg-transparent pl-3 pr-10 py-1 text-sm shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring truncate';

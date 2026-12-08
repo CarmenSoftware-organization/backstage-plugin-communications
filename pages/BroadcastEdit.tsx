@@ -1,32 +1,46 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  PageHeader,
+  Button,
+  Input,
+  Label,
+  Badge,
+  Textarea,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  DevDebugSheet,
+  EmptyState,
+  Can,
+  Skeleton,
+  ReadOnlyField,
+  ConfirmDialog,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import {
+  parseApiError,
+  isNotFoundError,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type {
+  BroadcastListItem,
+  BroadcastStatus,
+  BroadcastUpdatePayload,
+  BroadcastTypePreset,
+} from '@carmen/backstage-plugin-sdk/types';
 import { useParams, useNavigate } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
 import broadcastService from '../services/broadcastService';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Badge } from '../../../components/ui/badge';
-import { Textarea } from '../../../components/ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle } from '../../../components/ui/card';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { EmptyState } from '../../../components/EmptyState';
-import Can from '../../../components/Can';
 import { Save, Pencil, X, Loader2, SearchX } from 'lucide-react';
 import { toast } from 'sonner';
-import { parseApiError, isNotFoundError } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { Skeleton } from '../../../components/ui/skeleton';
-import { ReadOnlyField } from '../../../components/ReadOnlyField';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
 import { BroadcastPreview } from '../components/BroadcastPreview';
 import { resolveExpiryIso, type ExpiryPreset } from '../utils/broadcastExpiry';
-import { useI18n } from '../../../hooks/useI18n';
-import type { TKey } from '../../../i18n/types';
-import type { BroadcastListItem, BroadcastStatus, BroadcastUpdatePayload, BroadcastTypePreset } from '../../../types';
 
 interface BroadcastEditData {
   title: string;

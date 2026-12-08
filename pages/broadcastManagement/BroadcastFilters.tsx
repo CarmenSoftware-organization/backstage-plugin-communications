@@ -1,9 +1,15 @@
 import React from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '../../../../components/ui/sheet';
-import { Button } from '../../../../components/ui/button';
-import { Label } from '../../../../components/ui/label';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { TKey } from '../../../../i18n/types';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  Button,
+  Label,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 
 interface BroadcastFiltersProps {
   open: boolean;

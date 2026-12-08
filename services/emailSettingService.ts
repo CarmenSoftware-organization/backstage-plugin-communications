@@ -1,5 +1,9 @@
-import api from '../../../services/api';
-import type { ApiListResponse, EmailSetting, EmailSettingTestResult } from '../../../types';
+import { api } from '@carmen/backstage-plugin-sdk/api';
+import type {
+  ApiListResponse,
+  EmailSetting,
+  EmailSettingTestResult,
+} from '@carmen/backstage-plugin-sdk/types';
 
 const BASE = '/api-system/backstage/email-settings';
 

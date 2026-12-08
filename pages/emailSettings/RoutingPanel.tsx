@@ -1,19 +1,19 @@
 import React from 'react';
 import { AlertTriangle, Check, ChevronDown } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
 import {
+  Badge,
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '../../../../components/ui/dropdown-menu';
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { EmailFlow, EmailSetting } from '@carmen/backstage-plugin-sdk/types';
 import type { RoutingLane, RoutingMap } from './routingLanes';
 import type { EmailFlowMeta } from '../../constants/emailFlows';
-import type { EmailFlow, EmailSetting } from '../../../../types';
-import { useI18n } from '../../../../hooks/useI18n';
 
 /**
  * สิ่งที่โหมดแก้เพิ่มเข้ามาในผัง — ไม่มี = โหมดอ่าน ซึ่งต้องเรนเดอร์เหมือนเดิมทุกพิกเซล

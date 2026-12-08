@@ -1,38 +1,48 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import {
+  useGlobalShortcuts,
+  Layout,
+  Button,
+  Input,
+  Label,
+  Badge,
+  ChipInput,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  DevDebugSheet,
+  BackLink,
+  Can,
+  ActivityTrailSheet,
+  AUDIT_RECORDING_STARTED_ON_PHASE_2,
+  AuditMeta,
+  Skeleton,
+  BusinessUnitMultiSelect,
+  ReadOnlyField,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useUnsavedChanges, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { newsService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  BACKSTAGE_SCOPED_RECORD,
+  cn,
+  validateField,
+  getErrorDetail,
+  parseApiError,
+  getDocVersion,
+  isVersionConflict,
+  notifyVersionConflict,
+  normalizeAudit,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
+import type { NewsStatus } from '@carmen/backstage-plugin-sdk/types';
 import { useParams, useNavigate } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import newsService from '../../../services/newsService';
-import { Button } from '../../../components/ui/button';
-import { Input } from '../../../components/ui/input';
-import { Label } from '../../../components/ui/label';
-import { Badge } from '../../../components/ui/badge';
-import { ChipInput } from '../../../components/ui/chip-input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../components/ui/card';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
 import { Save, Pencil, X, Loader2 } from 'lucide-react';
-import { BackLink } from '../../../components/BackLink';
 import { toast } from 'sonner';
-import Can from '../../../components/Can';
-import { ActivityTrailSheet } from '../../../components/activityTrail/ActivityTrailSheet';
-import { AUDIT_RECORDING_STARTED_ON_PHASE_2 } from '../../../components/activityTrail/constants';
-import { BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
-import { cn } from '../../../lib/utils';
 import { NewsMasthead } from './newsEdit/NewsMasthead';
-import { validateField } from '../../../utils/validation';
-import { getErrorDetail, parseApiError } from '../../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../utils/docVersion';
-import { normalizeAudit } from '../../../utils/audit';
-import { AuditMeta } from '../../../components/AuditMeta';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import { Skeleton } from '../../../components/ui/skeleton';
 import { MarkdownEditor } from '../components/MarkdownEditor';
-import { BusinessUnitMultiSelect } from '../../../components/BusinessUnitMultiSelect';
 import { ImageUpload } from '../components/ImageUpload';
-import { ReadOnlyField } from '../../../components/ReadOnlyField';
-import { useI18n } from '../../../hooks/useI18n';
-import type { NewsStatus } from '../../../types';
-import type { TKey } from '../../../i18n/types';
 
 interface NewsFormData {
   title: string;

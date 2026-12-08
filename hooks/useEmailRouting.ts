@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import backstageConfigService from '../../../services/backstageConfigService';
-import { parseApiError } from '../../../utils/errorParser';
-import type { EmailRoutingConfig } from '../../../types';
+import { backstageConfigService } from '@carmen/backstage-plugin-sdk/api';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
+import type { EmailRoutingConfig } from '@carmen/backstage-plugin-sdk/types';
 
 export interface UseEmailRoutingResult {
   /** mapping ที่บันทึกไว้ · null = ยังโหลดไม่เสร็จหรือโหลดไม่สำเร็จ */
